@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src data:; connect-src 'none'">
+<title>MT5 Trade Journal</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap bar"><div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#087e69"/><path stroke="white" stroke-width="1.5" d="M10 13v15M17 6v16M24 9v16"/><path stroke="white" stroke-width="4" d="M10 16v8M17 9v9M24 13v7"/></svg>MT5 Trade Journal</div><span class="local">Только на этом устройстве</span></div></header>
+<main class="wrap">
+<div class="bar intro"><div><h1>Обзор торговли</h1><div class="row"><span id="source"></span><button class="link" id="example">Открыть пример</button></div></div>
+<div class="row"><button id="settings">Колонки CSV</button><button class="primary" id="upload"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V3m-6 6 6-6 6 6M4 15v5h16v-5"/></svg>Загрузить CSV</button><input type="file" accept=".csv,text/csv" hidden id="file"></div></div>
+<p id="error" class="notice" role="alert" hidden></p>
+<section hidden id="importer">
+<div class="bar"><h2>Предпросмотр CSV</h2><label>Разделитель <select id="sep"><option value=";">Точка с запятой</option><option value=",">Запятая</option></select></label></div>
+<p id="previewInfo"></p><div class="scroll"><table id="preview"></table></div>
+<div id="mapping"></div>
+<p>Обязательна прибыль до расходов. Комиссию и своп указывайте со знаком, списания — с минусом. Невыбранные расходы считаются нулевыми.</p>
+<div id="issues" class="notice" hidden></div><div class="row"><button class="primary" id="apply">Показать отчёт</button><button id="cancel">Отмена</button></div>
+</section>
+<div id="report">
+<div class="bar controls"><label>Валюта <select id="currency"></select></label><label>Начальный баланс <input id="balance" inputmode="decimal" placeholder="Для просадки в %"></label></div>
+<p id="warning" class="notice" hidden></p><p id="balanceError" role="alert" hidden></p>
+<div id="results">
+<div id="cards"></div>
+<div class="plots">
+<section><div class="bar"><h2>Накопленный результат</h2><span id="unit"></span></div>
+<div id="chart"><div id="tip" hidden></div><svg id="plot" role="img" aria-label="Чистый результат после каждой сделки"></svg></div></section>
+<section><h2>Исходы сделок</h2><div id="ring"><div><strong id="win"></strong>прибыльных</div></div><div id="legend"></div></section>
+</div>
+<section><div class="bar"><h2>Закрытые сделки</h2><div class="row"><button id="prev" aria-label="Предыдущая страница">‹</button><span id="page"></span><button id="next" aria-label="Следующая страница">›</button></div></div>
+<div class="scroll"><table id="history"></table></div></section>
+</div></div>
+<details><summary>Формат CSV и ограничения</summary>
+<p>UTF-8, до 5 МБ, 100 столбцов и 50 000 строк данных. Первая строка — заголовки. Разделитель — запятая или точка с запятой. Заключайте поля с разделителем в двойные кавычки. Дробная часть — через точку или запятую, до 6 знаков. Тысячи разделяйте только пробелом.</p>
+<p>Одна строка — одна закрытая сделка со всеми её расходами. Удалите пополнения, открытые позиции и итоги. Отчёты HTML, сырые журналы исполнений и объединение частичных закрытий не поддерживаются. Проверьте валюту счёта и сопоставление колонок. Конвертации нет.</p>
+<p>Время закрытия — ГГГГ.ММ.ДД или ДД.ММ.ГГГГ, при желании с ЧЧ:ММ:СС. Без времени сохраняется порядок CSV. Просадка считается по закрытиям от предыдущего максимума, включая старт. Для процентов введите положительный баланс до первой сделки в выбранной валюте.</p>
+<a href="example.csv" download>Скачать синтетический CSV</a></details>
+</main>
+<script src="journal.js"></script><script src="example.js"></script><script src="app.js"></script>
+</html>
